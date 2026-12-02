@@ -2427,3 +2427,263 @@ body.dialogue-in-progress .character-sprite-node {
   transform: translateY(-2px);
   box-shadow: 0 0 25px rgba(180, 122, 154, 0.7);
 }
+
+
+/* ========================================================
+   MOBILE LANDSCAPE ADAPTATION & TOUCH CONTROLS
+   ======================================================== */
+.rotate-device-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: radial-gradient(circle at center, #2C1B2F 0%, #0B0E1A 55%, #00030E 100%);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.rotate-device-card {
+  background: rgba(11, 14, 26, 0.94);
+  border: 1.5px solid var(--color-dusty-pink);
+  border-radius: 12px;
+  padding: 32px 26px;
+  max-width: 340px;
+  box-shadow: 0 0 35px rgba(180, 122, 154, 0.35), 0 18px 45px rgba(0, 3, 14, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.rotate-phone-icon {
+  font-size: 2.6rem;
+  animation: rotatePhoneHint 2.2s ease-in-out infinite;
+}
+
+@keyframes rotatePhoneHint {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-90deg); }
+}
+
+.rotate-device-title {
+  font-family: var(--font-serif);
+  color: var(--color-cream);
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.rotate-device-msg {
+  font-family: var(--font-pixel);
+  color: var(--color-dusty-pink);
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+.rotate-device-sub {
+  font-family: var(--font-sans);
+  color: rgba(243, 233, 236, 0.72);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 950px) and (orientation: portrait) {
+  .rotate-device-overlay {
+    display: flex;
+  }
+}
+
+/* Mobile Touch Controls Layer (hidden on desktop, visible on touch devices) */
+.mobile-controls-layer {
+  display: none;
+  position: absolute;
+  inset: 0;
+  z-index: 320;
+  pointer-events: none;
+}
+
+body.is-touch-device .mobile-controls-layer {
+  display: block;
+}
+
+body.dialogue-in-progress .mobile-controls-layer {
+  display: none !important;
+}
+
+body.is-touch-device {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+
+body.is-touch-device #bottom-action-bar,
+body.is-touch-device .hud-shortcuts-hint {
+  display: none !important;
+}
+
+/* Virtual Joystick (Bottom-Left) */
+.mobile-joystick-zone {
+  position: absolute;
+  left: max(18px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.mobile-joystick-base {
+  position: relative;
+  width: 94px;
+  height: 94px;
+  border-radius: 50%;
+  background: rgba(11, 14, 26, 0.62);
+  border: 2px solid rgba(180, 122, 154, 0.55);
+  box-shadow: 0 0 18px rgba(0, 3, 14, 0.75), inset 0 0 12px rgba(94, 58, 92, 0.4);
+  backdrop-filter: blur(4px);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mobile-joystick-base.active {
+  border-color: var(--color-dusty-pink);
+  box-shadow: 0 0 22px rgba(180, 122, 154, 0.65), inset 0 0 14px rgba(94, 58, 92, 0.65);
+}
+
+.mobile-joystick-knob {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 35% 35%, var(--color-dusty-pink), var(--color-plum));
+  border: 2px solid var(--color-cream);
+  box-shadow: 0 4px 12px rgba(0, 3, 14, 0.85);
+  pointer-events: none;
+}
+
+/* Right-side Touch Action Buttons */
+.mobile-action-pad {
+  position: absolute;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  gap: 8px;
+  align-items: end;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.mobile-action-btn {
+  background: rgba(11, 14, 26, 0.78);
+  border: 1.5px solid rgba(180, 122, 154, 0.65);
+  color: var(--color-cream);
+  font-family: var(--font-pixel);
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  padding: 9px 13px;
+  border-radius: 6px;
+  min-width: 88px;
+  min-height: 38px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 3, 14, 0.8);
+  backdrop-filter: blur(4px);
+  touch-action: manipulation;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.mobile-action-btn:active {
+  transform: scale(0.94);
+  background: var(--color-plum);
+  border-color: var(--color-cream);
+}
+
+.mobile-action-btn--primary {
+  background: rgba(94, 58, 92, 0.88);
+  border-color: var(--color-dusty-pink);
+  grid-column: span 2;
+  font-size: 1.05rem;
+}
+
+.mobile-action-btn--subtle {
+  opacity: 0.9;
+}
+
+/* Mobile Landscape Layout Adjustments */
+@media (max-height: 540px) and (orientation: landscape), (max-width: 950px) and (orientation: landscape) {
+  .top-hud {
+    padding: 8px 14px;
+  }
+
+  .hud-location-name {
+    font-size: 1.05rem;
+  }
+
+  .hud-ambience-text {
+    display: none;
+  }
+
+  .objective-banner {
+    top: 52px;
+    left: 14px;
+    max-width: 56vw;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  .character-portrait-pin-frame {
+    width: 90px;
+    height: 120px;
+  }
+
+  .dialogue-modal-layer {
+    bottom: 12px;
+    width: min(760px, 92vw);
+  }
+
+  .omori-dialogue-window {
+    min-height: 135px;
+    padding: 12px 16px;
+    gap: 14px;
+  }
+
+  .dialogue-portrait-wrapper {
+    width: 96px;
+    gap: 6px;
+  }
+
+  .speaker-avatar-frame {
+    width: 84px;
+    height: 84px;
+  }
+
+  .dialogue-text {
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  .choice-card-btn {
+    font-size: 1.05rem;
+    padding: 8px 14px;
+    min-height: 40px;
+  }
+
+  .notebook-modal-window,
+  .pause-modal-window {
+    width: 92vw;
+    max-height: 88vh;
+  }
+
+  .mission-complete-card {
+    padding: 20px 24px;
+    max-width: 86vw;
+  }
+}
