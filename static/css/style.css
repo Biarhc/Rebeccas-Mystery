@@ -2717,6 +2717,12 @@ body.is-touch-device .hud-shortcuts-hint {
     box-sizing: border-box !important;
   }
 
+  #bottom-action-bar,
+  .bottom-hud,
+  .hud-shortcuts-hint {
+    display: none !important;
+  }
+
   .title-content {
     padding: 10px 16px !important;
     gap: 10px !important;
