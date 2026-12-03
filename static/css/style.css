@@ -2505,7 +2505,7 @@ body.dialogue-in-progress .character-sprite-node {
 }
 
 body.is-touch-device .mobile-controls-layer {
-  display: block;
+  display: none !important;
 }
 
 body.dialogue-in-progress .mobile-controls-layer {
