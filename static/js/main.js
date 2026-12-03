@@ -146,10 +146,71 @@ class SynthesizedAudio {
       filter.connect(this.ambienceGain);
       this.ambienceGain.connect(this.ctx.destination);
       this.whiteNoise.start();
+
+      // Música ambiente procedural Dark Academia (piano suave / caixa de música em Mi menor)
+      this.startAmbientMusic();
     } catch (e) {}
   }
 
+  startAmbientMusic() {
+    if (!this.ctx || this.isMuted || this.musicInterval) return;
+    // Progressão melancólica e misteriosa: Em7 -> Cmaj7 -> Am7 -> B7
+    const progression = [
+      [329.63, 392.00, 493.88, 587.33, 493.88, 392.00], // Em7
+      [261.63, 329.63, 392.00, 493.88, 392.00, 329.63], // Cmaj7
+      [220.00, 261.63, 329.63, 392.00, 329.63, 261.63], // Am7
+      [246.94, 311.13, 369.99, 493.88, 369.99, 311.13]  // B7
+    ];
+    let chordIdx = 0;
+
+    const playChordArpeggio = () => {
+      if (!this.ctx || this.isMuted || !this.ambienceRunning) return;
+      if (this.ctx.state === "suspended") {
+        this.ctx.resume().catch(() => {});
+      }
+      const notes = progression[chordIdx];
+      chordIdx = (chordIdx + 1) % progression.length;
+
+      notes.forEach((freq, i) => {
+        const startTime = this.ctx.currentTime + i * 0.42;
+        const osc = this.ctx.createOscillator();
+        const subOsc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, startTime);
+        subOsc.type = "triangle";
+        subOsc.frequency.setValueAtTime(freq * 0.5, startTime);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(1100, startTime);
+
+        gain.gain.setValueAtTime(0.0001, startTime);
+        gain.gain.linearRampToValueAtTime(0.032, startTime + 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 2.4);
+
+        osc.connect(filter);
+        subOsc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(startTime);
+        subOsc.start(startTime);
+        osc.stop(startTime + 2.5);
+        subOsc.stop(startTime + 2.5);
+      });
+    };
+
+    playChordArpeggio();
+    this.musicInterval = setInterval(playChordArpeggio, 2800);
+  }
+
   stopAmbience() {
+    if (this.musicInterval) {
+      clearInterval(this.musicInterval);
+      this.musicInterval = null;
+    }
     if (this.ambienceGain && this.ctx) {
       try {
         this.ambienceGain.gain.exponentialRampToValueAtTime(0.0001, this.ctx.currentTime + 0.8);
@@ -179,14 +240,18 @@ class SynthesizedAudio {
 document.addEventListener("DOMContentLoaded", async () => {
   const audioManager = new SynthesizedAudio();
   
-  // Enable Audio Context on first user click
+  // Enable Audio Context on first user click or touch
   const unlockAudio = () => {
     audioManager.init();
     window.removeEventListener("click", unlockAudio);
     window.removeEventListener("keydown", unlockAudio);
+    window.removeEventListener("pointerdown", unlockAudio);
+    window.removeEventListener("touchstart", unlockAudio);
   };
   window.addEventListener("click", unlockAudio);
   window.addEventListener("keydown", unlockAudio);
+  window.addEventListener("pointerdown", unlockAudio);
+  window.addEventListener("touchstart", unlockAudio);
 
   const game = new window.GameController();
   game.audio = audioManager;
