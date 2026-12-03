@@ -2794,10 +2794,12 @@ body.is-touch-device .hud-shortcuts-hint {
    MOBILE COMPACT MENU BUTTON & DRAWER
    ======================================================== */
 .mobile-hud-menu-btn {
-  display: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   position: absolute;
-  top: 10px;
-  right: max(12px, env(safe-area-inset-right));
+  top: 12px;
+  right: max(16px, env(safe-area-inset-right));
   z-index: 350;
   background: rgba(11, 14, 26, 0.85);
   border: 1.5px solid var(--color-dusty-pink);
@@ -2809,6 +2811,18 @@ body.is-touch-device .hud-shortcuts-hint {
   border-radius: 6px;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(0, 3, 14, 0.8);
+}
+
+.hud-status-pill,
+.hud-right,
+#bottom-action-bar,
+.bottom-hud,
+.hud-shortcuts-hint {
+  display: none !important;
+}
+
+body.dialogue-in-progress .mobile-hud-menu-btn {
+  display: none !important;
 }
 
 .mobile-hud-drawer {
