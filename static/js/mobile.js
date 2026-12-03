@@ -165,3 +165,45 @@ class MobileController {
 document.addEventListener("DOMContentLoaded", () => {
   window.mobileController = new MobileController();
 });
+
+
+// Mobile Compact Menu Drawer wiring
+document.addEventListener("DOMContentLoaded", () => {
+  const menuBtn = document.getElementById("btn-mobile-hud-menu");
+  const drawer = document.getElementById("mobile-hud-drawer");
+  const closeBtn = document.getElementById("btn-close-mobile-drawer");
+
+  const openDrawer = () => {
+    if (!drawer) return;
+    const dateEl = document.getElementById("hud-date-text");
+    const clockEl = document.getElementById("hud-clock-text");
+    const missionEl = document.getElementById("hud-mission-badge");
+    if (dateEl) document.getElementById("mob-drawer-date").textContent = dateEl.textContent;
+    if (clockEl) document.getElementById("mob-drawer-clock").textContent = clockEl.textContent;
+    if (missionEl) document.getElementById("mob-drawer-mission").textContent = missionEl.textContent;
+    drawer.classList.add("active");
+  };
+
+  const closeDrawer = () => drawer?.classList.remove("active");
+
+  menuBtn?.addEventListener("click", openDrawer);
+  closeBtn?.addEventListener("click", closeDrawer);
+  drawer?.addEventListener("click", (e) => {
+    if (e.target === drawer) closeDrawer();
+  });
+
+  document.getElementById("mob-drawer-objective")?.addEventListener("click", () => {
+    closeDrawer();
+    window.gameInstance?.missionManager?.handleObjectiveAction();
+  });
+
+  document.getElementById("mob-drawer-diary")?.addEventListener("click", () => {
+    closeDrawer();
+    window.gameInstance?.openNotebookModal();
+  });
+
+  document.getElementById("mob-drawer-pause")?.addEventListener("click", () => {
+    closeDrawer();
+    window.gameInstance?.openPauseModal();
+  });
+});

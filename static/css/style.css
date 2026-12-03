@@ -2788,3 +2788,128 @@ body.is-touch-device .hud-shortcuts-hint {
     min-height: 32px !important;
   }
 }
+
+
+/* ========================================================
+   MOBILE COMPACT MENU BUTTON & DRAWER
+   ======================================================== */
+.mobile-hud-menu-btn {
+  display: none;
+  position: absolute;
+  top: 10px;
+  right: max(12px, env(safe-area-inset-right));
+  z-index: 350;
+  background: rgba(11, 14, 26, 0.85);
+  border: 1.5px solid var(--color-dusty-pink);
+  color: var(--color-cream);
+  font-family: var(--font-pixel);
+  font-size: 1rem;
+  letter-spacing: 1px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 3, 14, 0.8);
+}
+
+.mobile-hud-drawer {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 4500;
+  background: rgba(0, 3, 14, 0.78);
+  backdrop-filter: blur(4px);
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.mobile-hud-drawer.active {
+  display: flex;
+}
+
+.mobile-hud-drawer-card {
+  background: var(--color-night);
+  border: 1.5px solid var(--color-dusty-pink);
+  border-radius: 10px;
+  padding: 18px 20px;
+  width: min(360px, 90vw);
+  box-shadow: 0 0 30px rgba(180, 122, 154, 0.35), 0 16px 40px rgba(0, 3, 14, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mobile-hud-drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(180, 122, 154, 0.25);
+  padding-bottom: 8px;
+}
+
+.mobile-hud-drawer-title {
+  font-family: var(--font-serif);
+  color: var(--color-cream);
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+}
+
+.mobile-drawer-status {
+  background: rgba(44, 27, 47, 0.45);
+  border: 1px solid rgba(180, 122, 154, 0.3);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-pixel);
+  font-size: 0.95rem;
+  color: var(--color-cream);
+}
+
+.mobile-drawer-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--color-dusty-pink);
+}
+
+.mobile-drawer-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mobile-drawer-btn {
+  background: rgba(11, 14, 26, 0.9);
+  border: 1.5px solid var(--color-dusty-pink);
+  color: var(--color-cream);
+  font-family: var(--font-pixel);
+  font-size: 1.05rem;
+  padding: 10px 14px;
+  border-radius: 6px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.mobile-drawer-btn:active {
+  background: var(--color-plum);
+}
+
+@media (max-height: 540px) and (orientation: landscape), (max-width: 950px) and (orientation: landscape) {
+  .hud-status-pill,
+  .hud-right {
+    display: none !important;
+  }
+
+  .mobile-hud-menu-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  body.dialogue-in-progress .mobile-hud-menu-btn {
+    display: none !important;
+  }
+}
